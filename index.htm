@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfect Blend Milktea</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+body {margin:0;font-family:'Poppins',sans-serif;background:#fff0f5;color:#333;}
+:focus{outline:3px solid #ff4da6;outline-offset:2px;}
+header{position:fixed;top:0;width:100%;background:rgba(255,77,166,0.95);color:white;padding:15px 50px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 4px 6px rgba(0,0,0,0.1);}
+header h1{margin:0;font-size:1.8em;}
+.search-box input{padding:8px 15px;border-radius:20px;border:none;width:220px;}
+.filters{text-align:center;margin:100px 0 10px;}
+.filters button{padding:10px 18px;margin:5px;border:none;border-radius:25px;background:#ffb3d9;cursor:pointer;font-weight:bold;transition:0.3s;}
+.filters button:hover,.filters button:focus{background:#ff4da6;color:white;outline:none;}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px;padding:20px 50px;}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 6px 15px rgba(0,0,0,0.1);transition:transform 0.3s,box-shadow 0.3s;}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.card img{width:100%;height:180px;object-fit:cover;}
+.card-content{padding:10px;text-align:center;}
+.card-content h3{margin:5px 0;font-size:1em;color:#ff4da6;}
+footer{background:#ff4da6;color:white;text-align:center;padding:20px;margin-top:40px;}
+footer a{color:white;margin:0 10px;text-decoration:none;font-weight:bold;}
+footer a:hover,footer a:focus{text-decoration:underline;}
+.order-panel{background:white;border-radius:15px;padding:20px;margin:30px 50px 50px 50px;box-shadow:0 6px 15px rgba(0,0,0,0.1);}
+.order-panel h3{margin-top:0;color:#ff4da6;}
+.order-panel .category{margin-top:15px;}
+.order-panel label{display:block;margin:5px 0;}
+.order-panel input[type="checkbox"], .order-panel input[type="radio"]{margin-right:8px;}
+#comments{width:100%;margin-top:10px;height:60px;border-radius:8px;border:1px solid #ccc;padding:5px;}
+#summary{margin-top:15px;background:#ffe6f0;padding:10px;border-radius:10px;}
+#summary h4{margin:5px 0;}
+#send-order{margin-top:10px;padding:10px 15px;background:#ff4da6;color:white;border:none;border-radius:25px;cursor:pointer;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Perfect Blend Milktea</h1>
+<div class="search-box">
+<input id="search" type="text" placeholder="Search drinks & snacks..." aria-label="Search drinks and snacks">
+</div>
+</header>
+
+<nav class="filters" aria-label="Product categories">
+<button type="button" data-filter="all">All</button>
+<button type="button" data-filter="milktea">Milktea</button>
+<button type="button" data-filter="coffee">Coffee</button>
+<button type="button" data-filter="fruit-tea">Fruit Tea</button>
+<button type="button" data-filter="addons">Add-ons</button>
+<button type="button" data-filter="fries-drinks">Fries & Drinks</button>
+<button type="button" data-filter="specials">55₱ Specials</button>
+</nav>
+
+<section class="products">
+
+<!-- Visual product cards -->
+<!-- Milk Tea -->
+<article class="card milktea"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTr-5aJU14gkOzfUcGdAacUtYVW98lkIbWz4g&s" alt="Winter Milk Tea"><div class="card-content"><h3>Winter</h3></div></article>
+<article class="card milktea"><img src="https://cdn.ordermo.ph/photos/resto/GuQyJLdZ/menu/piGyc64a-snp2kmw4.jpg?v=1654793911312" alt="Red Velvet Milk Tea"><div class="card-content"><h3>Red Velvet</h3></div></article>
+<article class="card milktea"><img src="https://bxtra.ph/images/thumbs/000/0006520_oreo-milktea_460.png" alt="Cookies & Cream Milk Tea"><div class="card-content"><h3>Cookies and Cream</h3></div></article>
+<article class="card milktea"><img src="https://www.shutterstock.com/image-photo/chocolate-milk-tea-plastic-cup-600nw-1639491193.jpg" alt="Dark Choco Milk Tea"><div class="card-content"><h3>Dark Choco</h3></div></article>
+<article class="card milktea"><img src="https://cdn.shopify.com/s/files/1/0903/3020/2438/files/Strawberry_fruit_boba_tea.jpg?v=1745919370" alt="Strawberry Milk Tea"><div class="card-content"><h3>Strawberry</h3></div></article>
+<article class="card milktea"><img src="https://tyberrymuch.com/wp-content/uploads/2022/07/taro-milk-tea-recipe-1-540x720.jpg" alt="Taro Milk Tea"><div class="card-content"><h3>Taro</h3></div></article>
+<article class="card milktea"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHy1H2SNOmVa2dezcMq34yDQh1EQWrJW6mFQ&s" alt="Okinawa Milk Tea"><div class="card-content"><h3>Okinawa</h3></div></article>
+<article class="card milktea"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUEIggwD79c7qpeXhYKJYFaL0x4UtXg0ka9g&s" alt="Salted Caramel Milk Tea"><div class="card-content"><h3>Salted Caramel</h3></div></article>
+<article class="card milktea"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAfOZX0uSew-gd4E_pkXfHtiABV044ujba8g&s" alt="Matcha Milk Tea"><div class="card-content"><h3>Matcha</h3></div></article>
+
+<!-- Coffee -->
+<article class="card coffee"><img src="https://www.thespruceeats.com/thmb/HXaU0FwlEoZ6d5MoPVzGCXKx41k=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/85153452-56a176765f9b58b7d0bf84dd.jpg" alt="Coffee Macchiato"><div class="card-content"><h3>Coffee Macchiato</h3></div></article>
+<article class="card coffee"><img src="https://www.organizedisland.com/wp-content/uploads/2023/08/Easy-Vanilla-Latte-Recipe-Starbucks-Coffee-Copycat.jpg" alt="Coffee Vanilla"><div class="card-content"><h3>Coffee Vanilla</h3></div></article>
+<article class="card coffee"><img src="https://www.chilitochoc.com/wp-content/uploads/2022/12/homemade-caramel-latte-ft.jpg" alt="Coffee Caramel"><div class="card-content"><h3>Coffee Caramel</h3></div></article>
+
+<!-- Fruit Tea -->
+<article class="card fruit-tea"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMg-zgP1p8HLXRUAuLxCvYR4x0J_Kie9JLwA&s" alt="Lemon Fruit Tea"><div class="card-content"><h3>Lemon</h3></div></article>
+<article class="card fruit-tea"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8IprJOuhnielgtRRaTkUGqltO8i8Ew4b7Pg&s" alt="Strawberry Fruit Tea"><div class="card-content"><h3>Strawberry</h3></div></article>
+<article class="card fruit-tea"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKWOIpij4drp3FSfCK6ElCop-7RoDiAkpFow&s" alt="Blueberry Fruit Tea"><div class="card-content"><h3>Blueberry</h3></div></article>
+<article class="card fruit-tea"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9f2_5mydM8qj0h_u2f7Wu8kqHfl9hxn4Vpw&s" alt="Green Apple Fruit Tea"><div class="card-content"><h3>Green Apple</h3></div></article>
+
+<!-- Add-ons -->
+<article class="card addons"><img src="https://www.allrecipes.com/thmb/jBAjBzZCHM8ISEy4ZZvg3zTWYz8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/276069homemade-cheesecakeKim4x3-eb1f8032a2e54eff99bc1ad0f9d3a8d4.jpg" alt="Cheesecake Add-on"><div class="card-content"><h3>Cheesecake</h3></div></article>
+<article class="card addons"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlkHY5ZJJBsnvCInbqnb3xuuUERO29lIF53A&s" alt="Cream Cheese"><div class="card-content"><h3>Cream Cheese</h3></div></article>
+<article class="card addons"><img src="https://www.shutterstock.com/image-photo/crushed-oreo-bowel-top-view-600nw-2658872517.jpg" alt="Crushed Oreo"><div class="card-content"><h3>Crushed Oreo</h3></div></article>
+<article class="card addons"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJb8P08j5T_Wxhi5V-CkjCCyUXq5AdkJlexQ&s" alt="Crystal"><div class="card-content"><h3>Crystal</h3></div></article>
+<article class="card addons"><img src="https://yummykitchentv.com/wp-content/uploads/2022/04/Coffee-Jelly-2-1.jpg" alt="Coffee Jelly"><div class="card-content"><h3>Coffee Jelly</h3></div></article>
+<article class="card addons"><img src="https://www.foxyfolksy.com/wp-content/uploads/2018/10/tapioca-pearls.jpg" alt="Pearl"><div class="card-content"><h3>Pearl</h3></div></article>
+<article class="card addons"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1wtCYPpTl6JluBnGLVsOMnXeXIzNsHZcwrg&s" alt="Cream Puff"><div class="card-content"><h3>Cream Puff</h3></div></article>
+
+<!-- Fries & Drinks -->
+<article class="card fries-drinks"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiLkOgTFrJr3ivYQJMO4U1cCL-8L7GsXwMOA&s" alt="Fries & Drinks"><div class="card-content"><h3>Fries & Drinks</h3></div></article>
+
+<!-- Specials -->
+<article class="card specials"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-sKcktEvV22rNa491UCEP56oUmfsN-roVtQ&s" alt="Avocado Graham Cheesecake"><div class="card-content"><h3>Avocado Graham Cheesecake</h3></div></article>
+<article class="card specials"><img src="https://thumbs.dreamstime.com/b/photo-freshly-made-cold-beverage-called-mango-graham-shake-assorted-toppings-cold-beverage-called-mango-graham-shake-288357687.jpg" alt="Mango Graham"><div class="card-content"><h3>Mango Graham</h3></div></article>
+
+</section>
+</section>
+
+<!-- Order Panel -->
+<div class="order-panel">
+<h3>Place Your Order</h3>
+
+<div class="category">
+<h4>Milktea (Small ₱28 / Medium ₱38 / Large ₱48)</h4>
+<label><input type="checkbox" data-price="28" data-name="Winter Milk Tea">Winter</label>
+<label><input type="checkbox" data-price="28" data-name="Taro Milk Tea">Taro</label>
+<label><input type="checkbox" data-price="28" data-name="Strawberry Milk Tea">Strawberry</label>
+<label><input type="checkbox" data-price="28" data-name="Red Velvet Milk Tea">Red Velvet</label>
+<label><input type="checkbox" data-price="28" data-name="Cookies & Cream Milk Tea">Cookies & Cream</label>
+<label><input type="checkbox" data-price="28" data-name="Dark Choco Milk Tea">Dark Choco</label>
+<label><input type="checkbox" data-price="28" data-name="Okinawa Milk Tea">Okinawa</label>
+<label><input type="checkbox" data-price="28" data-name="Salted Caramel Milk Tea">Salted Caramel</label>
+<label><input type="checkbox" data-price="28" data-name="Matcha Milk Tea">Matcha</label>
+</div>
+
+<div class="category">
+<h4>Coffee (Small ₱28 / Medium ₱38 / Large ₱48)</h4>
+<label><input type="checkbox" data-price="130" data-name="Coffee Macchiato">Coffee Macchiato</label>
+<label><input type="checkbox" data-price="130" data-name="Coffee Vanilla">Coffee Vanilla</label>
+<label><input type="checkbox" data-price="130" data-name="Coffee Caramel">Coffee Caramel</label>
+</div>
+
+<div class="category">
+<h4>Fruit Tea (Small ₱28 / Medium ₱38 / Large ₱48)</h4>
+<label><input type="checkbox" data-price="120" data-name="Lemon Fruit Tea">Lemon</label>
+<label><input type="checkbox" data-price="120" data-name="Strawberry Fruit Tea">Strawberry</label>
+<label><input type="checkbox" data-price="120" data-name="Blueberry Fruit Tea">Blueberry</label>
+<label><input type="checkbox" data-price="120" data-name="Green Apple Fruit Tea">Green Apple</label>
+</div>
+
+<div class="category">
+<h4>Add-ons (₱9 each)</h4>
+<label><input type="checkbox" data-price="9" data-name="Cheesecake">Cheesecake</label>
+<label><input type="checkbox" data-price="9" data-name="Cream Cheese">Cream Cheese</label>
+<label><input type="checkbox" data-price="9" data-name="Crushed Oreo">Crushed Oreo</label>
+<label><input type="checkbox" data-price="9" data-name="Crystal">Crystal</label>
+<label><input type="checkbox" data-price="9" data-name="Coffee Jelly">Coffee Jelly</label>
+<label><input type="checkbox" data-price="9" data-name="Pearl">Pearl</label>
+<label><input type="checkbox" data-price="9" data-name="Cream Puff">Cream Puff</label>
+</div>
+
+<div class="category">
+<h4>Fries & Drinks</h4>
+<label><input type="checkbox" data-price="35" data-name="Fries & Drinks">₱35</label>
+<label><input type="checkbox" data-price="45" data-name="Fries & Drinks w/ Cheese Balls">₱45</label>
+<label><input type="checkbox" data-price="55" data-name="Fries & Drinks w/ Hotdog">₱55</label>
+</div>
+
+<div class="category">
+<h4>55₱ Specials</h4>
+<label><input type="checkbox" data-price="55" data-name="Avocado Graham Cheesecake">Avocado Graham Cheesecake</label>
+<label><input type="checkbox" data-price="55" data-name="Mango Graham">Mango Graham</label>
+</div>
+
+<h4>Comments / Special Instructions:</h4>
+<textarea id="comments" placeholder="Write any comments or special requests here..."></textarea>
+
+<div id="summary">
+<h4>Your Order:</h4>
+<ul id="order-list"></ul>
+<p>Total Items: <span id="total-items">0</span></p>
+<p>Total Price: ₱<span id="total-price">0</span></p>
+</div>
+
+<button id="send-order">Send Order via Facebook</button>
+</div>
+
+<footer>
+© 2026 Perfect Blend Milktea | Contact: 0907 356 3697 | Follow us: 
+<a href="#">Facebook</a> | 
+<a href="#">Instagram</a> | 
+<a href="#">TikTok</a>
+</footer>
+
+<script>
+// FILTER FUNCTIONALITY
+const filterButtons = document.querySelectorAll('.filters button');
+const cards = document.querySelectorAll('.card');
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    cards.forEach(card => {
+      card.style.display = (filter==='all'||card.classList.contains(filter))?'block':'none';
+    });
+  });
+});
+
+// ORDER PANEL FUNCTIONALITY
+const checkboxes = document.querySelectorAll('.order-panel input[type="checkbox"]');
+const orderList = document.getElementById('order-list');
+const totalItems = document.getElementById('total-items');
+const totalPrice = document.getElementById('total-price');
+
+function updateOrder() {
+  orderList.innerHTML = '';
+  let count = 0;
+  let priceSum = 0;
+  checkboxes.forEach(cb => {
+    if(cb.checked){
+      let name = cb.dataset.name;
+      let price = Number(cb.dataset.price);
+      let li = document.createElement('li');
+      li.textContent = `${name} - ₱${price}`;
+      orderList.appendChild(li);
+      count++;
+      priceSum += price;
+    }
+  });
+  totalItems.textContent = count;
+  totalPrice.textContent = priceSum;
+}
+
+checkboxes.forEach(cb=>cb.addEventListener('change',updateOrder));
+
+// SEND ORDER VIA FACEBOOK
+const sendOrderBtn = document.getElementById('send-order');
+sendOrderBtn.addEventListener('click', () => {
+  let orderText = "Hello! I'd like to place an order:\n\n";
+  checkboxes.forEach(cb => {
+    if(cb.checked){
+      orderText += `- ${cb.dataset.name} - ₱${cb.dataset.price}\n`;
+    }
+  });
+  const comments = document.getElementById('comments').value;
+  if(comments) orderText += `\nComments: ${comments}\n`;
+  orderText += `\nTotal Items: ${totalItems.textContent}\nTotal Price: ₱${totalPrice.textContent}`;
+
+  // Replace "YourPageUsername" with your actual Facebook profile/page username or ID
+  const page = "YourPageUsername"; 
+  const url = `https://web.facebook.com/zyzy.eudela/?ref=${encodeURIComponent(orderText)}`;
+  window.open(url, '_blank');
+});
+</script>
+
+</body>
+</html>
